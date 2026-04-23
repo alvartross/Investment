@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}오주대 아카이브 · 일자별 목록{% endblock %}
+{% block content %}
+<h1>일자별 오주대 브리핑</h1>
+
+{% if not reports %}
+<div class="empty">
+  <p>아직 저장된 보고서가 없습니다.</p>
+  <p>Claude Code 창에서 다음을 입력해 오늘자 보고서를 생성하세요:</p>
+  <pre><code>/오주대</code></pre>
+  <p class="hint">생성된 보고서는 <code>reports/YYYY-MM-DD.md</code>로 자동 저장되며, 이 페이지를 새로고침하면 목록에 나타납니다.</p>
+</div>
+{% else %}
+<table class="reports">
+  <thead>
+    <tr><th>날짜</th><th>미리보기</th><th>저장 시각</th></tr>
+  </thead>
+  <tbody>
+    {% for r in reports %}
+    <tr>
+      <td class="date"><a href="/reports/{{ r['report_date'] }}">{{ r['report_date'] }}</a></td>
+      <td class="preview">{{ r['preview']|truncate(160) }}</td>
+      <td class="ts">{{ r['created_at'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

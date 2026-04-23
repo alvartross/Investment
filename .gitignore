@@ -1,0 +1,21 @@
+# Claude Code internal state (로컬 세션·캐시)
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 자동 실행 로그
+ojudae-server/logs/
+
+# 개인 투자 데이터 — 기본적으로 추적 제외 (원하면 해제 가능)
+# 보고서에 개인 판단·보유 종목 노출되므로 사설 저장소가 아니면 커밋 주의
+ojudae-server/reports/*.md
+
+# OS 잡파일
+Thumbs.db
+.DS_Store
+desktop.ini
